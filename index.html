@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="theme-color" content="#f7f8f6" />
+    <meta
+      name="description"
+      content="Track your income, expenses, and savings with a simple personal expense tracker."
+    />
+
+    <title>Expense Tracker — Personal Finance Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <div class="dashboard">
+      <!-- Header -->
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-icon">₿</div>
+          <span>pocket<span class="brand-highlight">.</span></span>
+        </div>
+
+        <div class="header-right">
+          <div class="date-display">
+            <span class="date-dot"></span>
+            Personal finance
+          </div>
+          <div class="avatar">U</div>
+        </div>
+      </header>
+
+      <main>
+        <!-- Page heading -->
+        <section class="welcome-section">
+          <div>
+            <p class="eyebrow">YOUR FINANCIAL OVERVIEW</p>
+            <h1>Money, made <span>clear.</span></h1>
+            <p class="welcome-text">
+              Keep track of where your money goes and where it grows.
+            </p>
+          </div>
+
+          <div class="current-date">
+            <span>Today</span>
+            <strong id="today-date">Your overview</strong>
+          </div>
+        </section>
+        <!-- Summary cards -->
+        <section class="summary-cards">
+          <!-- INCOME -->
+          <article class="card income">
+            <div class="card-top">
+              <div class="card-label">
+                <span class="card-icon income-icon">↙</span>
+                <span>Total Income</span>
+              </div>
+              <span class="card-period">All time</span>
+            </div>
+
+            <h2 class="summary-amount">
+              <span id="income"></span>
+              <span id="income-cents" class="income-cents"></span>
+            </h2>
+
+            <p class="card-description">Money coming in</p>
+          </article>
+
+          <!-- EXPENSE -->
+          <article class="card expense">
+            <div class="card-top">
+              <div class="card-label">
+                <span class="card-icon expense-icon">↗</span>
+                <span>Total Expenses</span>
+              </div>
+              <span class="card-period">All time</span>
+            </div>
+
+            <h2 class="summary-amount">
+              <span id="expense"></span>
+              <span id="expense-cents" class="expense-cents"></span>
+            </h2>
+
+            <p class="card-description">Money going out</p>
+          </article>
+
+          <!-- BALANCE -->
+          <article class="card balance">
+            <div class="card-top">
+              <div class="card-label">
+                <span class="card-icon savings-icon">✳</span>
+                <span>Net Savings</span>
+              </div>
+              <span class="card-period">All time</span>
+            </div>
+
+            <h2 class="summary-amount">
+              <span id="balance"></span>
+              <span id="balance-cents" class="balance-cents"></span>
+            </h2>
+
+            <p class="card-description">Your remaining balance</p>
+          </article>
+        </section>
+        <!-- Main content -->
+        <section class="content-grid">
+          <!-- Add transaction -->
+          <section class="panel transaction-form" id="transactionForm">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">NEW ENTRY</p>
+                <h2>Add transaction</h2>
+                <p class="panel-subtitle">Record your income or spending.</p>
+              </div>
+              <div class="heading-icon">＋</div>
+            </div>
+
+            <form id="transForm">
+              <input type="hidden" id="transaction-id" />
+
+              <div class="form-group">
+                <label for="transaction-type">Transaction type</label>
+                <select id="transaction-type">
+                  <option value="Income">Income</option>
+                  <option value="Expense">Expense</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="description">Description</label>
+                <input
+                  type="text"
+                  id="description"
+                  required
+                  placeholder="e.g. Monthly salary"
+                />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="amount">Amount</label>
+                  <div class="input-with-icon">
+                    <span>$</span>
+                    <input
+                      type="number"
+                      id="amount"
+                      min="0.01"
+                      step="0.01"
+                      required
+                      placeholder="0.00"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="category">Category</label>
+                  <select id="category" required></select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="date">Transaction date</label>
+                <input type="date" id="date" required />
+              </div>
+
+              <div class="form-action">
+                <button type="button" id="cancel-btn" class="btn-secondary">
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  id="add-transaction-btn"
+                  class="btn-primary"
+                >
+                  <span>＋</span> Add transaction
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Transactions -->
+          <section class="panel transaction" id="transaction">
+            <div class="transactions-heading">
+              <div>
+                <p class="eyebrow">YOUR ACTIVITY</p>
+                <h2>Recent transactions</h2>
+                <p class="panel-subtitle">A closer look at your money.</p>
+              </div>
+              <div class="transaction-count" id="transaction-count">
+                Activity
+              </div>
+            </div>
+
+            <div class="search-wrapper">
+              <span class="search-icon">⌕</span>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Search transactions..."
+              />
+            </div>
+
+            <div class="table-container">
+              <table id="transactions-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="transaction-list">
+                  <!-- Transactions are dynamically added here -->
+                </tbody>
+              </table>
+
+              <div class="empty-state" id="empty-state">
+                <div class="empty-icon">↗</div>
+                <h3>No transactions yet</h3>
+                <p>Your transactions will appear here once you add them.</p>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Made for better money habits.</p>
+        <span>© 2026 Pocket.</span>
+      </footer>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
