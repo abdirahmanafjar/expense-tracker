@@ -90,14 +90,14 @@ The dashboard layout adjusts automatically to provide a comfortable user experie
 
 Potential features for future versions include:
 
-- Monthly and yearly financial reports.
-- Interactive income and expense charts.
-- Custom date-range filters.
-- Export transactions to CSV or PDF.
-- Dark mode.
-- Monthly spending budgets.
-- Expense statistics and category breakdowns.
-- Cloud storage and user authentication.
+[ ] Monthly and yearly financial reports.
+[ ] Interactive income and expense charts.
+[ ] Custom date-range filters.
+[ ] Export transactions to CSV or PDF.
+[*] Dark mode.
+[ ] Monthly spending budgets.
+[ ] Expense statistics and category breakdowns.
+[ ] Cloud storage and user authentication.
 
 ## 🎯 Project Goals
 
