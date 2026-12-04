@@ -26,6 +26,10 @@ document.addEventListener("DOMContentLoaded", function () {
   const transactionCategory = document.getElementById("category");
   const transactionDate = document.getElementById("date");
 
+  //THEME TOGGLE
+  const themetoggle = document.getElementById("themeToggle");
+  const themeIcon = themetoggle.querySelector("i");
+
   //global var -> STORAGE
   const transactions = [];
 
@@ -59,6 +63,34 @@ document.addEventListener("DOMContentLoaded", function () {
     transactionCategory.innerHTML = categories[type]
       .map((cat) => `<option value="${cat}">${cat}</option>`)
       .join(""); //join('') -> it addes spaces btwn the options
+  }
+
+  //theme toggle.
+
+  themetoggle.addEventListener("click", function () {
+    const currentTheme = document.documentElement.dataset.theme;
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = newTheme;
+
+    localStorage.setItem("theme", newTheme);
+
+    if (newTheme === "dark") {
+      themeIcon.classList.remove("fa-moon");
+      themeIcon.classList.add("fa-sun");
+    } else {
+      themeIcon.classList.remove("fa-sun");
+      themeIcon.classList.add("fa-moon");
+    }
+  });
+
+  const savedTheme = localStorage.getItem("theme") || "light";
+  document.documentElement.dataset.theme = savedTheme;
+  if (savedTheme === "dark") {
+    themeIcon.classList.remove("fa-moon");
+    themeIcon.classList.add("fa-sun");
+  } else {
+    themeIcon.classList.remove("fa-sun");
+    themeIcon.classList.add("fa-moon");
   }
 
   //submit function
@@ -112,9 +144,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     transactionList.innerHTML = filteredTransactions
       .map((t) => {
+        const badgeClass =
+          t.type === "Income" ? "income-badge" : "expense-badge";
         return `<tr>
         <td>${t.date}</td>
-        <td>${t.type}</td>
+        <td>
+        <span class="${badgeClass}">${t.type}</span>
+        </td>
         <td>${t.category}</td>
         <td>${t.amount.toFixed(2)}</td>
         <td>${t.description}</td> 
