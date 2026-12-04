@@ -203,7 +203,14 @@ document.addEventListener("DOMContentLoaded", function () {
     const delTransaction = transactions.findIndex((t) => t.id === id);
 
     if (delTransaction !== -1) {
-      confirm("Are you sure you want to delete this transaction?");
+      const userConfirmed = confirm(
+        "Are you sure you want to delete this transaction?",
+      );
+
+      if (!userConfirmed) {
+        return;
+      }
+
       transactions.splice(delTransaction, 1);
       saveTransactions();
       renderTransactions();
