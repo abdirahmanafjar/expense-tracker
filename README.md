@@ -97,7 +97,7 @@ Potential features for future versions include:
 - [x] Dark mode.
 - [ ] Monthly spending budgets.
 - [ ] Expense statistics and category breakdowns.
-- [ ] Cloud storage and user authentication.
+- [x] Cloud storage and user authentication.
 
 ## 🎯 Project Goals
 
