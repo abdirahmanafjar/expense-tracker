@@ -127,29 +127,41 @@ main {
   border-radius: 50%;
   background: #64ae83;
 }
-
-.theme-toggle {
-  width: 40px;
-  height: 40px;
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 44px;
+  padding: 0 10px;
+  margin-left: 12px;
   border: 1px solid var(--border);
-  border-radius: 50%;
+  border-radius: 50px;
+  background-color: var(--surface);
+}
+
+.theme-toggle,
+.logout-btn {
+  width: 35px;
+  height: 35px;
   display: grid;
   place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background-color: transparent;
   color: var(--text);
-  margin-left: 18px;
-  background-color: var(--green-light);
   font-size: 15px;
+  cursor: pointer;
   transition: all 0.25s ease;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.logout-btn:hover {
   background-color: var(--green-light);
   color: var(--green);
   border-color: var(--green);
-  transform: rotate(15deg);
   box-shadow: 0 3px 12px rgba(39, 123, 92, 0.15);
 }
-
 /* WELCOME SECTION */
 
 .welcome-section {

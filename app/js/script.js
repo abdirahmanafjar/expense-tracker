@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const addBtn = document.getElementById("add-transaction-btn");
   const editBtn = document.querySelector(".edit-btn");
   const username = document.getElementById("username");
+  const logoutBtn = document.getElementById("logoutBtn");
   let isEditId = null;
 
   //SUMMARY ELEMENTS
@@ -49,6 +50,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
   greetingUser();
+
+  //logout button
+  logoutBtn.addEventListener("click", function () {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "/app/login/index.html";
+  });
 
   //THEME TOGGLE
   const themetoggle = document.getElementById("themeToggle");
