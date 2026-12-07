@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const cancelBtn = document.getElementById("cancel-btn");
   const addBtn = document.getElementById("add-transaction-btn");
   const editBtn = document.querySelector(".edit-btn");
+  const username = document.getElementById("username");
   let isEditId = null;
 
   //SUMMARY ELEMENTS
@@ -25,6 +26,29 @@ document.addEventListener("DOMContentLoaded", function () {
   const transactionAmount = document.getElementById("amount");
   const transactionCategory = document.getElementById("category");
   const transactionDate = document.getElementById("date");
+
+  //display username
+  // DISPLAY USER FIRSTNAME
+
+  // DISPLAY USER FIRSTNAME
+
+  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+  const hour = new Date().getHours;
+
+  function greetingUser() {
+    if (!loggedInUser) {
+      window.location.href = "/app/login/index.html";
+      return;
+    }
+
+    if (hour < 12) {
+      username.textContent = `Good Morning, ${loggedInUser.firstname}`;
+    } else {
+      username.textContent = `Good Afternoon, ${loggedInUser.firstname}`;
+    }
+  }
+  greetingUser();
 
   //THEME TOGGLE
   const themetoggle = document.getElementById("themeToggle");

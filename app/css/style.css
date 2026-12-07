@@ -114,7 +114,7 @@ main {
 }
 
 .date-display {
-  color: var(--muted);
+  color: var(--text);
   font-size: 13px;
   display: flex;
   align-items: center;
